@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 14 de Febrero ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #ff1e56, #ffacb7);
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 15%;
+        font-size: 3rem;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fff; }
+        to { text-shadow: 0 0 25px #ff0000; }
+    }
+
+    .floating {
+        position: absolute;
+        font-size: 40px;
+        animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    .message {
+        font-size: 1.5rem;
+        margin-top: 20px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        background-color: white;
+        color: #ff1e56;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #ffe6ec;
+    }
+</style>
+</head>
+<body>
+
+<h1>Feliz 14 de Febrero ❤️</h1>
+<div class="message">
+    Eres mi persona favorita en todo el mundo 💕<br>
+    Gracias por llenar mi vida de amor.
+</div>
+
+<button onclick="playMusic()">Reproducir Nuestra Canción 🎵</button>
+
+<!-- Música YouTube (oculta) -->
+<iframe id="musicFrame"
+    width="0"
+    height="0"
+    src=""
+    frameborder="0"
+    allow="autoplay"
+></iframe>
+
+<script>
+    // Generar elementos flotantes (corazones, rosas y ositos)
+    const emojis = ["❤️", "🌹", "🧸"];
+
+    function createFloatingElement() {
+        const element = document.createElement("div");
+        element.classList.add("floating");
+        element.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        element.style.left = Math.random() * 100 + "vw";
+        element.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        element.style.fontSize = (Math.random() * 30 + 30) + "px";
+        document.body.appendChild(element);
+
+        setTimeout(() => {
+            element.remove();
+        }, 10000);
+    }
+
+    setInterval(createFloatingElement, 500);
+
+    // Reproducir música (requiere interacción por políticas del navegador)
+    function playMusic() {
+        const iframe = document.getElementById("musicFrame");
+        iframe.src = "https://www.youtube.com/embed/KXGy0ySa9B0?autoplay=1&loop=1&playlist=KXGy0ySa9B0";
+    }
+</script>
+
+</body>
+</html>
